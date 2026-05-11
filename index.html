@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPadel | Custom padelipallid</title>
+  <meta name="description" content="PPadel toodab eritellimusel padelipalle klubidele, turniiridele ja brändidele. Kujunda pall, vali omadused ja küsi pakkumist.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="PPadel avalehele">
+      <img src="assets/logo-mark-crop.png" alt="" class="brand-mark">
+      <span>PPadel</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Peamenüü">
+      <a href="#tooted">Pallid</a>
+      <a href="#customizer">Custom</a>
+      <a href="#tehnoloogia">Tehnoloogia</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+
+    <button class="icon-button cart-button" type="button" data-open-cart aria-label="Ava ostukorv">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 8h14l-1.7 8.4a2 2 0 0 1-2 1.6H9.1a2 2 0 0 1-2-1.7L5.8 4H3"></path>
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="18" cy="21" r="1"></circle>
+      </svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">Custom padelipallid</p>
+        <h1 id="heroTitle">Sinu logo. Meie pall.</h1>
+        <p class="hero-lead">Toodame eritellimusel padelipalle klubidele, tiimidele ja brändidele. Vali värv, trükk, surve, vilt ja pakend.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#customizer">Alusta disaini</a>
+          <a class="button secondary" href="#tooted">Vaata seeriaid</a>
+        </div>
+        <dl class="hero-stats" aria-label="Põhinäitajad">
+          <div>
+            <dt>3</dt>
+            <dd>palli tuubis</dd>
+          </div>
+          <div>
+            <dt>12.5 PSI</dt>
+            <dd>pro surve</dd>
+          </div>
+          <div>
+            <dt>48h</dt>
+            <dd>mockup</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual" aria-label="Custom padelipalli eelvaade">
+        <img src="assets/logo-script-crop.png" alt="" class="script-logo">
+        <canvas id="heroCanvas" width="620" height="620"></canvas>
+        <div class="visual-tag">Lasertrükk + premium vilt</div>
+      </div>
+    </section>
+
+    <section class="series" id="tooted" aria-labelledby="seriesTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Tooteseeriad</p>
+        <h2 id="seriesTitle">Vali oma seeria.</h2>
+      </div>
+
+      <div class="series-grid">
+        <article class="series-panel padel-panel">
+          <div>
+            <p class="eyebrow">Kõrge surve</p>
+            <h3>Padel Pro</h3>
+            <p>Kiire põrge, vastupidav optiline vilt ja sobiv tunnetus klaas- ning kunstmuruväljakutele.</p>
+          </div>
+          <div class="product-row">
+            <span>Club X3</span>
+            <strong>al. 18.00 €</strong>
+          </div>
+          <div class="product-row">
+            <span>Team case</span>
+            <strong>al. 260.00 €</strong>
+          </div>
+        </article>
+
+        <article class="series-panel brand-panel">
+          <div>
+            <p class="eyebrow">Eritellimus</p>
+            <h3>Brand Edition</h3>
+            <p>Logo, lühitekst, toon ja pakend ühes komplektis. Sobib sponsoritele, klubidele ja turniiridele.</p>
+          </div>
+          <div class="product-row">
+            <span>Logo print</span>
+            <strong>+ 6.00 €</strong>
+          </div>
+          <div class="product-row">
+            <span>Custom tube</span>
+            <strong>+ 9.50 €</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="customizer" id="customizer" aria-labelledby="customizerTitle">
+      <div class="section-heading narrow">
+        <p class="eyebrow">Premium customization</p>
+        <h2 id="customizerTitle">Kujunda oma pall.</h2>
+        <p>Muuda värvi, teksti, trükki ja kogust. Eelvaade joonistatakse brauseris ning ostukorv arvutab tellimuse hinna.</p>
+      </div>
+
+      <div class="customizer-layout">
+        <div class="preview-area">
+          <canvas id="ballCanvas" width="720" height="720" aria-label="Custom padelipalli eelvaade"></canvas>
+          <div class="preview-toolbar">
+            <button class="tool-button" type="button" id="downloadPreview" aria-label="Laadi eelvaade alla">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="m7 10 5 5 5-5"></path>
+                <path d="M5 21h14"></path>
+              </svg>
+            </button>
+            <button class="tool-button" type="button" id="resetDesign" aria-label="Taasta algne disain">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+                <path d="M3 4v6h6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <form class="design-panel" id="designForm">
+          <div class="panel-top">
+            <div>
+              <p class="eyebrow">Disain</p>
+              <h3>Custom Pro</h3>
+            </div>
+            <span class="stock-pill">Saadaval</span>
+          </div>
+
+          <label class="field">
+            <span>Pallil olev tekst</span>
+            <input id="ballText" type="text" maxlength="16" value="PPadel" autocomplete="off">
+          </label>
+
+          <fieldset class="field">
+            <legend>Põhivärv</legend>
+            <div class="swatches" id="colorSwatches"></div>
+          </fieldset>
+
+          <div class="split-fields">
+            <label class="field">
+              <span>Jõudlus</span>
+              <select id="performance">
+                <option value="club">Club - 18.00 €</option>
+                <option value="pro" selected>Pro - 24.00 €</option>
+                <option value="tournament">Tournament - 35.00 €</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Vilt</span>
+              <select id="felt">
+                <option value="optic" selected>Optic glow</option>
+                <option value="premium">Premium felt + 5.00 €</option>
+                <option value="hybrid">Hybrid felt + 8.00 €</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field upload-field" for="logoUpload">
+            <span>Logo või märk</span>
+            <input id="logoUpload" type="file" accept="image/*">
+            <strong id="uploadLabel">Vali pildifail</strong>
+          </label>
+
+          <div class="split-fields">
+            <label class="field">
+              <span>Pakend</span>
+              <select id="package">
+                <option value="tube" selected>3-palli tuub</option>
+                <option value="case">12 tuubi kast</option>
+                <option value="event">Turniiri komplekt</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Kogus</span>
+              <input id="quantity" type="number" min="1" max="200" value="4">
+            </label>
+          </div>
+
+          <div class="price-box">
+            <div>
+              <span>Ühiku hind</span>
+              <strong id="unitPrice">24.00 €</strong>
+            </div>
+            <div>
+              <span>Kogus</span>
+              <strong id="quantityLabel">4</strong>
+            </div>
+            <div class="price-total">
+              <span>Kokku</span>
+              <strong id="totalPrice">96.00 €</strong>
+            </div>
+          </div>
+
+          <button class="button primary wide" type="submit">Lisa ostukorvi</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="technology" id="tehnoloogia" aria-labelledby="techTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Engineered for performance</p>
+        <h2 id="techTitle">Stabiilne põrge. Selge märk.</h2>
+      </div>
+
+      <div class="tech-grid">
+        <article class="tech-item">
+          <span class="tech-icon">01</span>
+          <h3>Survega tuum</h3>
+          <p>Ühtlane sisemine rõhk hoiab põrke kontrollitavana kogu treeningu või turniiripäeva vältel.</p>
+        </article>
+        <article class="tech-item">
+          <span class="tech-icon">02</span>
+          <h3>Optic glow vilt</h3>
+          <p>Erksad pinnatoonid ja selge kontrast annavad pallile parema nähtavuse kiiretes vahetustes.</p>
+        </article>
+        <article class="tech-item">
+          <span class="tech-icon">03</span>
+          <h3>Lasertrükk</h3>
+          <p>Logo ja tekst kantakse pallile nii, et trükk püsib puhas ega muuda palli tunnetust.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-band" id="kontakt" aria-labelledby="contactTitle">
+      <div>
+        <p class="eyebrow">Tellimus</p>
+        <h2 id="contactTitle">Teeme sinu palli valmis.</h2>
+        <p>Saada meile kogus, soovitud toon ja logo. Teeme mockupi ning hinnapakkumise.</p>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <label>
+          <span>E-post</span>
+          <input type="email" id="email" placeholder="sinu@email.com" required>
+        </label>
+        <label>
+          <span>Klubi või ettevõte</span>
+          <input type="text" id="club" placeholder="Näiteks PPadel Club">
+        </label>
+        <button class="button primary" type="submit">Küsi pakkumist</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <button class="close-button" type="button" data-close-cart aria-label="Sulge ostukorv">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12"></path>
+          <path d="m18 6-12 12"></path>
+        </svg>
+      </button>
+      <h2 id="cartTitle">Ostukorv</h2>
+      <div id="cartItems" class="cart-items"></div>
+      <div id="cartSummary" class="cart-summary"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div>
+      <strong>PPadel</strong>
+      <p>Custom padelipallid klubidele, turniiridele ja brändidele.</p>
+    </div>
+    <nav aria-label="Jaluse menüü">
+      <a href="#tooted">Pallid</a>
+      <a href="#customizer">Disainer</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
