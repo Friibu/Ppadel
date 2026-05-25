@@ -39,6 +39,7 @@ let design = { ...DEFAULT_STATE };
 let uploadedImage = null;
 let cart = readCart();
 let toastTimer = null;
+let previewPulseTimer = null;
 
 const money = new Intl.NumberFormat("et-EE", {
   style: "currency",
@@ -69,6 +70,7 @@ function bindControls() {
     control?.addEventListener("input", () => {
       updateFromInputs();
       redraw();
+      pulseCustomizerPreview();
     });
   });
 
@@ -118,6 +120,7 @@ function buildSwatches() {
       design.color = color.id;
       syncSwatches();
       redraw();
+      pulseCustomizerPreview();
     });
     swatches.appendChild(button);
   });
@@ -167,6 +170,8 @@ function getPrice(item) {
 
 function redraw() {
   const color = getColor(design.color);
+  syncCustomizerAccent(color);
+
   drawPadelBall(document.getElementById("heroCanvas"), {
     color: COLORS[0],
     text: "PPadel",
@@ -182,6 +187,26 @@ function redraw() {
     seed: color.id.length * 17,
     tilt: -0.1
   });
+}
+
+function syncCustomizerAccent(color) {
+  document.querySelectorAll(".preview-area, .design-panel").forEach((element) => {
+    element.style.setProperty("--ball-accent", color.hex);
+  });
+}
+
+function pulseCustomizerPreview() {
+  const preview = document.querySelector(".preview-area");
+  if (!preview) return;
+
+  preview.classList.remove("is-live");
+  void preview.offsetWidth;
+  preview.classList.add("is-live");
+
+  window.clearTimeout(previewPulseTimer);
+  previewPulseTimer = window.setTimeout(() => {
+    preview.classList.remove("is-live");
+  }, 760);
 }
 
 function drawPadelBall(canvas, options) {
@@ -325,6 +350,7 @@ function handleUpload(event) {
       uploadedImage = image;
       setText("uploadLabel", file.name);
       redraw();
+      pulseCustomizerPreview();
       showToast("Logo lisatud eelvaatele.");
     };
     image.src = reader.result;
@@ -353,6 +379,7 @@ function resetDesign() {
   syncSwatches();
   renderPrice();
   redraw();
+  pulseCustomizerPreview();
   showToast("Disain taastatud.");
 }
 
